@@ -726,6 +726,165 @@ section {
     color: #fff;
 }
 
+/* Case Study Page */
+.container.narrow {
+    max-width: 760px;
+}
+
+.hero--case-study {
+    padding-bottom: var(--space-12);
+}
+
+.case-study-intro,
+.case-study-section {
+    padding: var(--space-16) 0;
+}
+
+.case-study-intro h2,
+.case-study-cta h2 {
+    margin-bottom: var(--space-4);
+}
+
+.case-study-intro p + p {
+    margin-top: var(--space-3);
+}
+
+.logo-showcase {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+}
+
+.logo-card {
+    padding: var(--space-6);
+    background-color: var(--md-sys-color-surface);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--radius-medium);
+    text-align: center;
+}
+
+.logo-card img {
+    max-height: 120px;
+    width: auto;
+    margin: 0 auto var(--space-4);
+}
+
+.logo-card p {
+    font-size: 0.9375rem;
+    margin: 0 auto;
+}
+
+.palette-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-4);
+}
+
+.palette-swatch {
+    background-color: var(--md-sys-color-surface);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--radius-medium);
+    overflow: hidden;
+}
+
+.swatch-color {
+    aspect-ratio: 16 / 9;
+}
+
+.swatch-info {
+    padding: var(--space-3);
+}
+
+.swatch-info h3 {
+    font-size: 1rem;
+    margin-bottom: var(--space-1);
+}
+
+.swatch-info p {
+    font-size: 0.8125rem;
+    margin-bottom: var(--space-1);
+}
+
+.type-showcase {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+}
+
+.type-card {
+    padding: var(--space-5);
+    background-color: var(--md-sys-color-surface);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--radius-medium);
+}
+
+.type-sample {
+    font-size: 2rem;
+    margin-bottom: var(--space-3);
+    color: var(--md-sys-color-on-surface);
+}
+
+.type-sample--serif {
+    font-family: 'Merriweather', Georgia, serif;
+    font-weight: 700;
+}
+
+.type-sample--sans {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 600;
+}
+
+.voice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+}
+
+.voice-card {
+    padding: var(--space-4);
+    background-color: var(--md-sys-color-surface);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--radius-medium);
+}
+
+.voice-card h3 {
+    margin-bottom: var(--space-2);
+}
+
+.application-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-4);
+}
+
+.application-card {
+    padding: var(--space-4);
+    background-color: var(--md-sys-color-surface);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--radius-medium);
+}
+
+.application-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-small);
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-3);
+}
+
+.case-study-cta {
+    padding: var(--space-16) 0;
+    text-align: center;
+}
+
+.case-study-cta p {
+    margin: 0 auto var(--space-5);
+}
+
 /* Utilities */
 .hidden {
     display: none !important;
@@ -790,7 +949,12 @@ section {
     }
 
     .services-grid,
-    .pricing-grid {
+    .pricing-grid,
+    .logo-showcase,
+    .type-showcase,
+    .voice-grid,
+    .palette-grid,
+    .application-grid {
         grid-template-columns: 1fr;
     }
 
