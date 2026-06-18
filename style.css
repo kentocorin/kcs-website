@@ -526,6 +526,31 @@ section {
     font-size: 0.875rem;
 }
 
+.portfolio-screen {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+    background-color: var(--md-sys-color-surface-container);
+    perspective: 1200px;
+}
+
+.portfolio-screen img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    min-height: 100%;
+    transform-origin: center top;
+    transform: rotateY(-12deg) rotateX(4deg) scale(0.92);
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: var(--shadow-3);
+}
+
+.portfolio-item--feature:hover .portfolio-screen img {
+    transform: rotateY(-8deg) rotateX(2deg) scale(0.95) translateY(-40%);
+}
+
 /* Pricing */
 .pricing-grid {
     display: grid;
