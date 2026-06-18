@@ -470,15 +470,21 @@ section {
 }
 
 .service-icon {
+    position: relative;
     width: 40px;
     height: 40px;
     border-radius: var(--radius-small);
     background-color: var(--md-sys-color-primary-container);
     color: var(--md-sys-color-on-primary-container);
-    display: flex;
-    align-items: center;
-    justify-content: center;
     margin-bottom: var(--space-3);
+}
+
+.service-icon .material-symbols-outlined,
+.application-icon .material-symbols-outlined {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     font-size: 22px;
     line-height: 1;
 }
@@ -920,17 +926,13 @@ section {
 }
 
 .application-icon {
+    position: relative;
     width: 40px;
     height: 40px;
     border-radius: var(--radius-small);
     background-color: var(--md-sys-color-primary-container);
     color: var(--md-sys-color-on-primary-container);
-    display: flex;
-    align-items: center;
-    justify-content: center;
     margin-bottom: var(--space-3);
-    font-size: 22px;
-    line-height: 1;
 }
 
 .component-case-study {
