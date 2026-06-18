@@ -334,9 +334,18 @@ img {
     width: 100%;
 }
 
-.hero-img {
+.hero-card--network {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(145deg, #fff8f7, var(--md-sys-color-surface-container-high));
+}
+
+#hero-network {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
-    height: auto;
+    height: 100%;
 }
 
 /* About / Video */
