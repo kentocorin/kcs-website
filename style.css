@@ -25,6 +25,8 @@
     --space-6: 24px;
     --space-8: 32px;
     --space-10: 40px;
+    --space-12: 64px;
+    --space-16: 80px;
 
     /* Compact radius */
     --radius-small: 8px;
@@ -53,15 +55,15 @@ html {
 }
 
 body {
-    font-family: 'Roboto', 'Roboto Flex', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Lexend Deca', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: var(--md-sys-color-surface);
     color: var(--md-sys-color-on-surface);
-    line-height: 1.5;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3 {
-    font-weight: 500;
+    font-weight: 700;
     line-height: 1.25;
     letter-spacing: -0.015em;
 }
@@ -99,7 +101,7 @@ img {
 /* Eyebrow label */
 .eyebrow {
     font-size: 0.75rem;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--md-sys-color-primary);
@@ -116,7 +118,7 @@ img {
     gap: var(--space-2);
     font-family: inherit;
     font-size: 0.875rem;
-    font-weight: 500;
+    font-weight: 700;
     line-height: 1.25rem;
     letter-spacing: 0.025em;
     text-decoration: none;
@@ -210,7 +212,7 @@ img {
     min-height: 44px;
     padding: 0 var(--space-3);
     color: var(--md-sys-color-on-surface-variant);
-    font-weight: 500;
+    font-weight: 400;
     font-size: 0.875rem;
     border-radius: var(--radius-full);
     transition: var(--transition);
@@ -256,8 +258,8 @@ img {
 
 /* Hero */
 .hero {
-    padding-top: 92px;
-    padding-bottom: var(--space-10);
+    padding-top: 120px;
+    padding-bottom: var(--space-16);
     background-color: var(--md-sys-color-surface);
 }
 
@@ -265,7 +267,7 @@ img {
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
     align-items: center;
-    gap: var(--space-8);
+    gap: var(--space-12);
 }
 
 .hero-content h1 {
@@ -274,7 +276,7 @@ img {
 
 .hero-content h1 strong {
     color: var(--md-sys-color-primary);
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .hero-subtitle {
@@ -309,14 +311,14 @@ img {
 
 /* About / Video */
 .about {
-    padding: var(--space-10) 0;
+    padding: var(--space-16) 0;
 }
 
 .about-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: var(--space-8);
+    gap: var(--space-12);
 }
 
 .about-content h2 {
@@ -378,11 +380,11 @@ img {
 
 /* Sections */
 section {
-    padding: var(--space-10) 0;
+    padding: var(--space-16) 0;
 }
 
 .section-header {
-    margin-bottom: var(--space-6);
+    margin-bottom: var(--space-10);
 }
 
 .section-header h2 {
@@ -507,7 +509,7 @@ section {
     padding: var(--space-1) var(--space-3);
     border-radius: var(--radius-full);
     font-size: 0.6875rem;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.05em;
     text-transform: uppercase;
 }
@@ -518,7 +520,7 @@ section {
 
 .price {
     font-size: 1.75rem;
-    font-weight: 500;
+    font-weight: 700;
     color: var(--md-sys-color-on-surface);
     margin-bottom: var(--space-4);
 }
@@ -559,7 +561,7 @@ section {
 .contact-wrapper {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: var(--space-8);
+    gap: var(--space-12);
     align-items: start;
 }
 
@@ -579,7 +581,7 @@ section {
     align-items: center;
     gap: var(--space-2);
     color: var(--md-sys-color-on-surface);
-    font-weight: 500;
+    font-weight: 700;
 }
 
 .contact-details .material-symbols-outlined {
@@ -600,7 +602,7 @@ section {
 .form-group label {
     display: block;
     font-size: 0.75rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--md-sys-color-on-surface-variant);
     margin-bottom: var(--space-1);
 }
@@ -654,7 +656,7 @@ section {
 .footer {
     background-color: var(--md-sys-color-on-surface);
     color: var(--md-sys-color-surface);
-    padding: var(--space-6) 0;
+    padding: var(--space-10) 0;
 }
 
 .footer-inner {
@@ -678,7 +680,7 @@ section {
 .socials a {
     color: rgba(255, 255, 255, 0.8);
     font-size: 0.875rem;
-    font-weight: 500;
+    font-weight: 400;
 }
 
 .socials a:hover {
