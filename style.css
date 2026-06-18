@@ -55,7 +55,7 @@ html {
 }
 
 body {
-    font-family: 'Lexend Deca', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: var(--md-sys-color-surface);
     color: var(--md-sys-color-on-surface);
     line-height: 1.6;
@@ -63,9 +63,10 @@ body {
 }
 
 h1, h2, h3 {
+    font-family: 'Merriweather', Georgia, 'Times New Roman', serif;
     font-weight: 700;
     line-height: 1.25;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
 }
 
 h1 { font-size: 2.25rem; }
@@ -100,8 +101,9 @@ img {
 
 /* Eyebrow label */
 .eyebrow {
+    font-family: 'Inter', system-ui, sans-serif;
     font-size: 0.75rem;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--md-sys-color-primary);
