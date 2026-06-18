@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand Palette Prototypes | Kento Corin Solutions</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f8f8f8;
+            color: #222;
+            padding: 40px 20px;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 32px;
+        }
+        .anchor {
+            display: inline-block;
+            background: #BE6259;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-bottom: 32px;
+        }
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+        .palette-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .palette-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .palette-header h2 {
+            font-size: 1.25rem;
+            margin-bottom: 4px;
+        }
+        .palette-header p {
+            font-size: 0.875rem;
+            color: #666;
+        }
+        .swatches {
+            display: flex;
+            height: 120px;
+        }
+        .swatch {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .swatch span {
+            font-weight: 400;
+            opacity: 0.8;
+            font-size: 0.6875rem;
+            margin-top: 2px;
+        }
+        .preview {
+            padding: 20px;
+        }
+        .preview-box {
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 12px;
+        }
+        .preview-box h3 {
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+        .preview-box p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        .button-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: none;
+            cursor: default;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Brand Palette Prototypes</h1>
+        <p class="subtitle">10 directions using #BE6259 as the anchor colour.</p>
+        <div class="anchor">Anchor: #BE6259</div>
+
+        <div class="palette-grid">
+            <!-- Palette 1: Warm Neutral -->
+            <div class="palette-card">
+                <div class="palette-header">
+                    <h2>1. Warm Neutral</h2>
+                    <p>Classic, calm, approachable.</p>
+                </div>
+                <div class="swatches">
+                    <div class="swatch" style="background:#BE6259;color:#fff;">Primary<span>#BE6259</span></div>
+                    <div class="swatch" style="background:#F5F1E8;color:#333;">Background<span>#F5F1E8</span></div>
+                    <div class="swatch" style="background:#3D3D3D;color:#fff;">Text<span>#3D3D3D</span></div>
+                    <div class="swatch" style="background:#D4C8B8;color:#333;">Accent<span>#D4C8B8</span></div>
+                </div>
+                <div class="preview">
+                    <div class="preview-box" style="background:#F5F1E8;color:#3D3D3D;border:1px solid #D4C8B8;">
+                        <h3>Heading here</h3>
+                        <p>Body text in warm neutrals.</p>
+                    </div>
+                    <div class="button-row">
+                        <div class="btn" style="background:#BE6259;color:#fff;">Primary</div>
+                        <div class="btn" style="background:#D4C8B8;color:#3D3D3D;">Secondary</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Palette 2: Cool Contrast -->
+            <div class="palette-card">
+                <div class="palette-header">
+                    <h2>2. Cool Contrast</h2>
+                    <p>Modern, crisp, trustworthy.</p>
+                </div>
+                <div class="swatches">
+                    <div class="swatch" style="background:#BE6259;color:#fff;">Primary<span>#BE6259</span></div>
+                    <div class="swatch" style="background:#F7F9FA;color:#333;">Background<span>#F7F9FA</span></div>
+                    <div class="swatch" style="background:#2E4A5E;color:#fff;">Text<span>#2E4A5E</span></div>
+                    <div class="swatch" style="background:#7FA3B2;color:#fff;">Accent<span>#7FA3B2</span></div>
+                </div>
+                <div class="preview">
+                    <div class="preview-box" style="background:#F7F9FA;color:#2E4A5E;border:1px solid #7FA3B2;">
+                        <h3>Heading here</h3>
+                        <p>Body text with slate blue contrast.</p>
+                    </div>
+                    <div class="button-row">
+                        <div class="btn" style="background:#BE6259;color:#fff;">Primary</div>
+                        <div class="btn" style="background:#7FA3B2;color:#fff;">Secondary</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Palette 3: Earthy -->
+            <div class="palette-card">
+                <div class="palette-header">
+                    <h2>3. Earthy</h2>
+                    <p>Organic, grounded, friendly.</p>
+                </div>
+                <div class="swatches">
+                    <div class="swatch" style="background:#BE6259;color:#fff;">Primary<span>#BE6259</span></div>
+                    <div class="swatch" style="background:#FDFBF7;color:#333;">Background<span>#FDFBF7</span></div>
+                    <div class="swatch" style="background:#2F3E35;color:#fff;">Text<span>#2F3E35</span></div>
+                    <div class="swatch" style="background:#A89F81;color:#fff;">Accent<span>#A89F81</span></div>
+                </div>
+                <div class="preview">
+                    <div class="preview-box" style="background:#FDFBF7;color:#2F3E35;border:1px solid #A89F81;">
+                        <h3>Heading here</h3>
+                        <p>Body text with earthy greens and sand.</p>
+                    </div>
+                    <div class="button-row">
+                        <div class="btn" style="background:#BE6259;color:#fff;">Primary</div>
+                        <div class="btn" style="background:#A89F81;color:#fff;">Secondary</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Palette 4: Navy Sophistication -->
+            <div class="palette-card">
+                <div class="palette-header">
+                    <h2>4. Navy Sophistication</h2>
+                    <p>Professional, premium, clean.</p>
+                </div>
+                <div class="swatches">
+                    <div class="swatch" style="background:#BE6259;color:#fff;">Primary<span>#BE6259</span></div>
+                    <div class="swatch" style="background:#FFFFFF;color:#333;">Background<span>#FFFFFF</span></div>
+                    <div class="swatch" style="background:#1A2A3A;color:#fff;">Text<span>#1A2A3A</span></div>
+                    <div class="swatch" style="background:#D1D9E0;color:#1A2A3A;">Accent<span>#D1D9E0</span></div>
+                </div>
+                <div class="preview">
+                    <div class="preview-box" style="background:#FFFFFF;color:#1A2A3A;border:1px solid #D1D9E0;">
+                        <h3>Heading here</h3>
+                        <p>Body text with navy sophistication.</p>
+                    </div>
+                    <div class="button-row">
+                        <div class="btn" style="background:#BE6259;color:#fff;">Primary</div>
+                        <div class="btn" style="background:#1A2A3A;color:#fff;">Secondary</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Palette 5: Soft Pastel -->
+            <div class="palette-card">
+                <div class="palette-header">
+                    <h2>5. Soft Pastel</h2>
+                    <p>Gentle, welcoming, light.</p>
+                </div>
+                <div class="swatches">
+                    <div class="swatch" style="background:#BE6259;color:#fff;">Primary<span>#BE6259</span></div>
+                    <div class="swatch" style="background:#FFF9F8;color:#333;">Background<span>#FFF9F8</span></div>
+                    <div class="swatch" style="background:#4A4A4A;color:#fff;">Text<span>#4A4A4A</span></div>
+                    <div class="swatch" style="background:#F2D4D1;color:#4A4A4A;">Accent<span>#F2D4D1</span></div>
+                </div>
+                <div class="preview">
+                    <div class="preview-box" style="background:#FFF9F8;color:#4A4A4A;border:1px solid #F2D4D1;">
+                        <h3>Heading here</h3>
+                        <p>Body text in soft blush tones.</p>
+                    </div>
+                    <div class="button-row">
+                        <div class="btn" style="background:#BE6259;color:#fff;">Primary</div>
+                        <div class="btn" style="background:#F2D4D1;color:#4A4A4A;">Secondary</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Palette 6: Bold Modern -->
+            <div class="palette-card">
+                <div class="palette-header">
+                    <h2>6. Bold Modern</h2>
+                    <p>High contrast, confident, simple.</p>
+                </div>
+                <div class="swatches">
+                    <div class="swatch" style="background:#BE6259;color:#fff;">Primary<span>#BE6259</span></div>
+                    <div class="swatch" style="background:#FFFFFF;color:#333;">Background<span>#FFFFFF</span></div>
+                    <div class="swatch" style="background:#111111;color:#fff;">Text<span>#111111</span></div>
+                    <div class="swatch" style="background:#E5E5E5;color:#111;">Accent<span>#E5E5E5</span></div>
+                </div>
+                <div class="preview">
+                    <div class="preview-box" style="background:#FFFFFF;color:#111;border:1px solid #E5E5E5;">
+                        <h3>Heading here</h3>
+                        <p>Body text in bold black and white.</p>
+                    </div>
+                    <div class="button-row">
+                        <div class="btn" style="background:#BE6259;color:#fff;">Primary</div>
+                        <div class="btn" style="background:#111;color:#fff;">Secondary</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Palette 7: Forest -->
+            <div class="palette-card">
+                <div class="palette-header">
+                    <h2>7. Forest</h2>
+                    <p>Natural, stable, balanced.</p>
+                </div>
+                <div class="swatches">
+                    <div class="swatch" style="background:#BE6259;color:#fff;">Primary<span>#BE6259</span></div>
+                    <div class="swatch" style="background:#FAFAF7;color:#333;">Background<span>#FAFAF7</span></div>
+                    <div class="swatch" style="background:#2A3B2D;color:#fff;">Text<span>#2A3B2D</span></div>
+                    <div class="swatch" style="background:#8DA399;color:#fff;">Accent<span>#8DA399</span></div>
+                </div>
+                <div class="preview">
+                    <div class="preview-box" style="background:#FAFAF7;color:#2A3B2D;border:1px solid #8DA399;">
+                        <h3>Heading here</h3>
+                        <p>Body text with forest greens.</p>
+                    </div>
+                    <div class="button-row">
+                        <div class="btn" style="background:#BE6259;color:#fff;">Primary</div>
+                        <div class="btn" style="background:#8DA399;color:#fff;">Secondary</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Palette 8: Warm Terracotta -->
+            <div class="palette-card">
+                <div class="palette-header">
+                    <h2>8. Warm Terracotta</h2>
+                    <p>Rich, warm, handcrafted.</p>
+                </div>
+                <div class="swatches">
+                    <div class="swatch" style="background:#BE6259;color:#fff;">Primary<span>#BE6259</span></div>
+                    <div class="swatch" style="background:#FDF8F5;color:#333;">Background<span>#FDF8F5</span></div>
+                    <div class="swatch" style="background:#3E2C26;color:#fff;">Text<span>#3E2C26</span></div>
+                    <div class="swatch" style="background:#C88A5D;color:#fff;">Accent<span>#C88A5D</span></div>
+                </div>
+                <div class="preview">
+                    <div class="preview-box" style="background:#FDF8F5;color:#3E2C26;border:1px solid #C88A5D;">
+                        <h3>Heading here</h3>
+                        <p>Body text in warm terracotta tones.</p>
+                    </div>
+                    <div class="button-row">
+                        <div class="btn" style="background:#BE6259;color:#fff;">Primary</div>
+                        <div class="btn" style="background:#C88A5D;color:#fff;">Secondary</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Palette 9: Teal Contrast -->
+            <div class="palette-card">
+                <div class="palette-header">
+                    <h2>9. Teal Contrast</h2>
+                    <p>Fresh, energetic, complementary.</p>
+                </div>
+                <div class="swatches">
+                    <div class="swatch" style="background:#BE6259;color:#fff;">Primary<span>#BE6259</span></div>
+                    <div class="swatch" style="background:#F8FAFA;color:#333;">Background<span>#F8FAFA</span></div>
+                    <div class="swatch" style="background:#1E3A3A;color:#fff;">Text<span>#1E3A3A</span></div>
+                    <div class="swatch" style="background:#3AAFA9;color:#fff;">Accent<span>#3AAFA9</span></div>
+                </div>
+                <div class="preview">
+                    <div class="preview-box" style="background:#F8FAFA;color:#1E3A3A;border:1px solid #3AAFA9;">
+                        <h3>Heading here</h3>
+                        <p>Body text with teal contrast.</p>
+                    </div>
+                    <div class="button-row">
+                        <div class="btn" style="background:#BE6259;color:#fff;">Primary</div>
+                        <div class="btn" style="background:#3AAFA9;color:#fff;">Secondary</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Palette 10: Deep Plum -->
+            <div class="palette-card">
+                <div class="palette-header">
+                    <h2>10. Deep Plum</h2>
+                    <p>Distinctive, creative, refined.</p>
+                </div>
+                <div class="swatches">
+                    <div class="swatch" style="background:#BE6259;color:#fff;">Primary<span>#BE6259</span></div>
+                    <div class="swatch" style="background:#FAF8FB;color:#333;">Background<span>#FAF8FB</span></div>
+                    <div class="swatch" style="background:#3D2A3D;color:#fff;">Text<span>#3D2A3D</span></div>
+                    <div class="swatch" style="background:#9B8AA5;color:#fff;">Accent<span>#9B8AA5</span></div>
+                </div>
+                <div class="preview">
+                    <div class="preview-box" style="background:#FAF8FB;color:#3D2A3D;border:1px solid #9B8AA5;">
+                        <h3>Heading here</h3>
+                        <p>Body text with deep plum accents.</p>
+                    </div>
+                    <div class="button-row">
+                        <div class="btn" style="background:#BE6259;color:#fff;">Primary</div>
+                        <div class="btn" style="background:#9B8AA5;color:#fff;">Secondary</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
