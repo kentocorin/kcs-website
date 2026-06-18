@@ -16,8 +16,8 @@
         nodeCount: 28,
         connectionDistance: 130,
         nodeRadius: 3,
-        nodeColor: 'rgba(179, 38, 30, 0.55)',
-        lineColor: 'rgba(179, 38, 30, 0.20)',
+        nodeColor: 'rgba(190, 98, 89, 0.55)',
+        lineColor: 'rgba(190, 98, 89, 0.20)',
         speed: 0.35
     };
 
@@ -88,7 +88,7 @@
             ctx.fill();
 
             // Soft outer glow
-            ctx.fillStyle = 'rgba(179, 38, 30, 0.08)';
+            ctx.fillStyle = 'rgba(190, 98, 89, 0.08)';
             ctx.beginPath();
             ctx.arc(node.x, node.y, config.nodeRadius * pulseScale * 3, 0, Math.PI * 2);
             ctx.fill();

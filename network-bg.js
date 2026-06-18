@@ -16,8 +16,8 @@
         nodeCount: 40,
         connectionDistance: 110,
         nodeRadius: 2,
-        nodeColor: 'rgba(179, 38, 30, 0.35)',
-        lineColor: 'rgba(179, 38, 30, 0.12)',
+        nodeColor: 'rgba(190, 98, 89, 0.35)',
+        lineColor: 'rgba(190, 98, 89, 0.12)',
         speed: 0.25
     };
 
