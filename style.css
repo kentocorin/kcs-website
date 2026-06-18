@@ -1160,8 +1160,13 @@ section {
 
 /* Case Study Carousel */
 .case-study-carousel {
-    overflow: hidden;
+    position: relative;
     margin-bottom: var(--space-8);
+}
+
+.carousel-viewport {
+    overflow: hidden;
+    transition: height 0.3s ease;
 }
 
 .carousel-track {
@@ -1172,20 +1177,16 @@ section {
 .carousel-slide {
     flex: 0 0 100%;
     min-width: 100%;
-    padding: 0 2px;
-}
-
-.carousel-controls {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-4);
-    margin-top: var(--space-5);
+    padding: 0 4px;
 }
 
 .carousel-btn {
-    width: 44px;
-    height: 44px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 48px;
+    height: 48px;
     border-radius: var(--radius-full);
     border: 1px solid var(--md-sys-color-outline-variant);
     background-color: var(--md-sys-color-surface);
@@ -1194,7 +1195,16 @@ section {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    box-shadow: var(--shadow-2);
     transition: var(--transition);
+}
+
+.carousel-btn--prev {
+    left: -24px;
+}
+
+.carousel-btn--next {
+    right: -24px;
 }
 
 .carousel-btn:hover {
@@ -1204,7 +1214,9 @@ section {
 
 .carousel-dots {
     display: flex;
+    justify-content: center;
     gap: var(--space-2);
+    margin-top: var(--space-5);
 }
 
 .carousel-dot {
@@ -1325,6 +1337,67 @@ section {
 
 .proposal-signature p {
     margin-bottom: var(--space-2);
+}
+
+/* Business card preview */
+.business-card-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+    align-items: center;
+    justify-content: center;
+    min-height: 360px;
+    padding: var(--space-6);
+    background-color: var(--md-sys-color-surface-container);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--radius-medium);
+    box-shadow: var(--shadow-1);
+}
+
+.business-card {
+    width: 320px;
+    height: 190px;
+    border-radius: var(--radius-medium);
+    box-shadow: var(--shadow-2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-5);
+}
+
+.business-card--front {
+    background-color: var(--md-sys-color-secondary);
+}
+
+.business-card--front .business-card-logo {
+    width: 64px;
+    height: 64px;
+    filter: brightness(0) invert(1);
+}
+
+.business-card--back {
+    background-color: var(--md-sys-color-surface);
+    border-top: 4px solid var(--md-sys-color-primary);
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.business-card-logo-full {
+    height: 32px;
+    width: auto;
+    margin-bottom: var(--space-3);
+}
+
+.business-card-details {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--md-sys-color-on-surface);
+}
+
+.business-card-details p {
+    margin: 0;
 }
 
 .case-study-cta {
