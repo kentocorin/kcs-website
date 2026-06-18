@@ -910,6 +910,10 @@ section {
     max-width: 760px;
 }
 
+#case-study-start {
+    scroll-margin-top: 88px;
+}
+
 .hero--case-study {
     padding-bottom: var(--space-12);
 }
