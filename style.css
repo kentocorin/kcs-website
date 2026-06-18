@@ -530,25 +530,30 @@ section {
     position: relative;
     height: 220px;
     overflow: hidden;
-    background-color: var(--md-sys-color-surface-container);
+    background-color: #ffffff;
     perspective: 1200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .portfolio-screen img {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
+    top: 16px;
+    left: 50%;
+    width: calc(100% - 48px);
+    max-width: 280px;
     height: auto;
     min-height: 100%;
     transform-origin: center top;
-    transform: rotateY(-12deg) rotateX(4deg) scale(0.92);
+    transform: translateX(-50%) rotateY(-12deg) rotateX(4deg) scale(0.92);
     transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    box-shadow: var(--shadow-3);
+    box-shadow: 0 12px 32px rgba(46, 26, 46, 0.18);
+    border-radius: 6px;
 }
 
 .portfolio-item--feature:hover .portfolio-screen img {
-    transform: rotateY(-8deg) rotateX(2deg) scale(0.95) translateY(-40%);
+    transform: translateX(-50%) rotateY(-8deg) rotateX(2deg) scale(0.95) translateY(-40%);
 }
 
 /* Pricing */
