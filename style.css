@@ -1,20 +1,35 @@
 :root {
-    /* Material Design 3 colour tokens — compact, accessible palette */
+    /* Dark Forest + Fern palette — centralised colour tokens */
     --md-sys-color-primary: #BE6259;
+    --md-sys-color-primary-rgb: 190, 98, 89;
     --md-sys-color-on-primary: #ffffff;
+    --md-sys-color-on-primary-rgb: 255, 255, 255;
     --md-sys-color-primary-container: #F2D4D1;
+    --md-sys-color-primary-container-rgb: 242, 212, 209;
     --md-sys-color-on-primary-container: #3D1A16;
+    --md-sys-color-on-primary-container-rgb: 61, 26, 22;
     --md-sys-color-secondary: #233329;
+    --md-sys-color-secondary-rgb: 35, 51, 41;
     --md-sys-color-on-secondary: #ffffff;
+    --md-sys-color-on-secondary-rgb: 255, 255, 255;
     --md-sys-color-secondary-container: #A8C686;
+    --md-sys-color-secondary-container-rgb: 168, 198, 134;
     --md-sys-color-on-secondary-container: #233329;
+    --md-sys-color-on-secondary-container-rgb: 35, 51, 41;
     --md-sys-color-surface: #F8F9F6;
+    --md-sys-color-surface-rgb: 248, 249, 246;
     --md-sys-color-surface-container: #F1F4EC;
+    --md-sys-color-surface-container-rgb: 241, 244, 236;
     --md-sys-color-surface-container-high: #E8EBE4;
+    --md-sys-color-surface-container-high-rgb: 232, 235, 228;
     --md-sys-color-on-surface: #233329;
+    --md-sys-color-on-surface-rgb: 35, 51, 41;
     --md-sys-color-on-surface-variant: #3A4A3D;
+    --md-sys-color-on-surface-variant-rgb: 58, 74, 61;
     --md-sys-color-outline: #7A8A7D;
+    --md-sys-color-outline-rgb: 122, 138, 125;
     --md-sys-color-outline-variant: #C8D4C0;
+    --md-sys-color-outline-variant-rgb: 200, 212, 192;
 
     /* Compact spacing scale */
     --space-1: 4px;

@@ -12,12 +12,17 @@
     let animationId = null;
     let isVisible = true;
 
+    function getCssRgb(variable, alpha) {
+        const rgb = getComputedStyle(document.documentElement).getPropertyValue(variable).trim();
+        return `rgba(${rgb || '190, 98, 89'}, ${alpha})`;
+    }
+
     const config = {
         nodeCount: 40,
         connectionDistance: 110,
         nodeRadius: 2,
-        nodeColor: 'rgba(190, 98, 89, 0.35)',
-        lineColor: 'rgba(190, 98, 89, 0.12)',
+        nodeColor: getCssRgb('--md-sys-color-primary-rgb', 0.35),
+        lineColor: getCssRgb('--md-sys-color-primary-rgb', 0.12),
         speed: 0.25
     };
 

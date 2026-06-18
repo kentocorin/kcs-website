@@ -12,12 +12,17 @@
     let animationId = null;
     let isVisible = true;
 
+    function getCssRgb(variable, alpha) {
+        const rgb = getComputedStyle(document.documentElement).getPropertyValue(variable).trim();
+        return `rgba(${rgb || '190, 98, 89'}, ${alpha})`;
+    }
+
     const config = {
         nodeCount: 28,
         connectionDistance: 130,
         nodeRadius: 3,
-        nodeColor: 'rgba(190, 98, 89, 0.55)',
-        lineColor: 'rgba(190, 98, 89, 0.20)',
+        nodeColor: getCssRgb('--md-sys-color-primary-rgb', 0.55),
+        lineColor: getCssRgb('--md-sys-color-primary-rgb', 0.20),
         speed: 0.35
     };
 
@@ -88,7 +93,7 @@
             ctx.fill();
 
             // Soft outer glow
-            ctx.fillStyle = 'rgba(190, 98, 89, 0.08)';
+            ctx.fillStyle = getCssRgb('--md-sys-color-primary-rgb', 0.08);
             ctx.beginPath();
             ctx.arc(node.x, node.y, config.nodeRadius * pulseScale * 3, 0, Math.PI * 2);
             ctx.fill();
