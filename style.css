@@ -1,4 +1,7 @@
 :root {
+    /* Layout */
+    --navbar-height: 68px;
+
     /* Original Plum palette — centralised colour tokens */
     --md-sys-color-primary: #BE6259;
     --md-sys-color-primary-rgb: 190, 98, 89;
@@ -66,6 +69,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--navbar-height) + var(--space-4));
     font-size: 18px;
 }
 
@@ -236,7 +240,7 @@ img {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    min-height: 68px;
+    min-height: var(--navbar-height);
 }
 
 .logo-img {
@@ -387,19 +391,22 @@ img {
     min-height: 100vh;
     display: flex;
     align-items: flex-end;
-    padding: var(--space-10) 0;
+    padding: calc(var(--navbar-height) + var(--space-4)) 0 var(--space-10) 0;
     overflow: hidden;
     border-bottom: 1px solid var(--md-sys-color-outline-variant);
 }
 
 .hero-cover-bg {
     position: absolute;
-    inset: 0;
-    background-image: url('../assets/logogen.png');
+    top: -10%;
+    left: 0;
+    right: 0;
+    height: 120%;
+    background-image: url('assets/logogen.png');
     background-size: cover;
     background-position: center;
-    background-attachment: fixed;
     transform: scale(1.05);
+    will-change: transform;
 }
 
 .hero-cover-overlay {
@@ -1462,7 +1469,7 @@ section {
 
     .hero,
     .hero--cover {
-        padding-top: 100px;
+        padding-top: calc(var(--navbar-height) + var(--space-4));
         min-height: 90vh;
     }
 
@@ -1503,5 +1510,9 @@ section {
         animation: none !important;
         transition: none !important;
         scroll-behavior: auto !important;
+    }
+
+    .hero-cover-bg {
+        transform: none !important;
     }
 }

@@ -2,6 +2,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobileMenu = document.getElementById('mobile-menu');
     const navLinks = document.getElementById('nav-links');
 
+    // Cover hero parallax background
+    const coverBg = document.querySelector('.hero-cover-bg');
+    if (coverBg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let ticking = false;
+        function updateParallax() {
+            const scrolled = window.scrollY;
+            coverBg.style.transform = `translateY(${scrolled * 0.3}px) scale(1.05)`;
+            ticking = false;
+        }
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(updateParallax);
+                ticking = true;
+            }
+        });
+        updateParallax();
+    }
+
     // Mobile menu toggle
     if (mobileMenu && navLinks) {
         mobileMenu.addEventListener('click', () => {
