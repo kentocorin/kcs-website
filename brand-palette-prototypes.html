@@ -105,6 +105,41 @@
             border: none;
             cursor: default;
         }
+        .development-section {
+            margin-top: 64px;
+        }
+        .development-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+        .development-section > p {
+            color: #666;
+            margin-bottom: 24px;
+        }
+        .variation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .variation-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+        }
+        .variation-card .palette-header {
+            padding: 16px;
+        }
+        .variation-card .palette-header h3 {
+            font-size: 1.05rem;
+            margin-bottom: 2px;
+        }
+        .variation-card .swatches {
+            height: 90px;
+        }
+        .variation-card .preview {
+            padding: 16px;
+        }
     </style>
 </head>
 <body>
@@ -354,6 +389,171 @@
                 </div>
             </div>
         </div>
+
+        <section class="development-section">
+            <h2>Developing: Cool Contrast</h2>
+            <p>Exploring blue-grey pairings that feel trustworthy against the warm anchor.</p>
+            <div class="variation-grid">
+                <div class="variation-card">
+                    <div class="palette-header">
+                        <h3>A. Classic Slate</h3>
+                        <p>Safe and established.</p>
+                    </div>
+                    <div class="swatches">
+                        <div class="swatch" style="background:#BE6259;color:#fff;">#BE6259</div>
+                        <div class="swatch" style="background:#F7F9FA;color:#333;">#F7F9FA</div>
+                        <div class="swatch" style="background:#2E4A5E;color:#fff;">#2E4A5E</div>
+                        <div class="swatch" style="background:#7FA3B2;color:#fff;">#7FA3B2</div>
+                    </div>
+                </div>
+                <div class="variation-card">
+                    <div class="palette-header">
+                        <h3>B. Deep Navy</h3>
+                        <p>More premium, more serious.</p>
+                    </div>
+                    <div class="swatches">
+                        <div class="swatch" style="background:#BE6259;color:#fff;">#BE6259</div>
+                        <div class="swatch" style="background:#F5F7F8;color:#333;">#F5F7F8</div>
+                        <div class="swatch" style="background:#1B3A4B;color:#fff;">#1B3A4B</div>
+                        <div class="swatch" style="background:#5B8FA3;color:#fff;">#5B8FA3</div>
+                    </div>
+                </div>
+                <div class="variation-card">
+                    <div class="palette-header">
+                        <h3>C. Charcoal Blue</h3>
+                        <p>Modern tech feel.</p>
+                    </div>
+                    <div class="swatches">
+                        <div class="swatch" style="background:#BE6259;color:#fff;">#BE6259</div>
+                        <div class="swatch" style="background:#FAFBFC;color:#333;">#FAFBFC</div>
+                        <div class="swatch" style="background:#2C3E50;color:#fff;">#2C3E50</div>
+                        <div class="swatch" style="background:#87CEEB;color:#1a3a4a;">#87CEEB</div>
+                    </div>
+                </div>
+                <div class="variation-card">
+                    <div class="palette-header">
+                        <h3>D. Midnight Powder</h3>
+                        <p>High contrast, crisp.</p>
+                    </div>
+                    <div class="swatches">
+                        <div class="swatch" style="background:#BE6259;color:#fff;">#BE6259</div>
+                        <div class="swatch" style="background:#FFFFFF;color:#333;">#FFFFFF</div>
+                        <div class="swatch" style="background:#0F1F2E;color:#fff;">#0F1F2E</div>
+                        <div class="swatch" style="background:#B0C4DE;color:#0F1F2E;">#B0C4DE</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="development-section">
+            <h2>Developing: Deep Plum</h2>
+            <p>Pushing the purple direction to see how rich and refined it can feel.</p>
+            <div class="variation-grid">
+                <div class="variation-card">
+                    <div class="palette-header">
+                        <h3>A. Original Plum</h3>
+                        <p>Balanced and distinctive.</p>
+                    </div>
+                    <div class="swatches">
+                        <div class="swatch" style="background:#BE6259;color:#fff;">#BE6259</div>
+                        <div class="swatch" style="background:#FAF8FB;color:#333;">#FAF8FB</div>
+                        <div class="swatch" style="background:#3D2A3D;color:#fff;">#3D2A3D</div>
+                        <div class="swatch" style="background:#9B8AA5;color:#fff;">#9B8AA5</div>
+                    </div>
+                </div>
+                <div class="variation-card">
+                    <div class="palette-header">
+                        <h3>B. Rich Aubergine</h3>
+                        <p>Luxurious and warm.</p>
+                    </div>
+                    <div class="swatches">
+                        <div class="swatch" style="background:#BE6259;color:#fff;">#BE6259</div>
+                        <div class="swatch" style="background:#F9F7F8;color:#333;">#F9F7F8</div>
+                        <div class="swatch" style="background:#4A2C4A;color:#fff;">#4A2C4A</div>
+                        <div class="swatch" style="background:#B8A5B8;color:#332233;">#B8A5B8</div>
+                    </div>
+                </div>
+                <div class="variation-card">
+                    <div class="palette-header">
+                        <h3>C. Dark Plum + Rose</h3>
+                        <p>Unexpected warmth inside purple.</p>
+                    </div>
+                    <div class="swatches">
+                        <div class="swatch" style="background:#BE6259;color:#fff;">#BE6259</div>
+                        <div class="swatch" style="background:#FCF9F9;color:#333;">#FCF9F9</div>
+                        <div class="swatch" style="background:#2E1A2E;color:#fff;">#2E1A2E</div>
+                        <div class="swatch" style="background:#C9A6A6;color:#2E1A2E;">#C9A6A6</div>
+                    </div>
+                </div>
+                <div class="variation-card">
+                    <div class="palette-header">
+                        <h3>D. Wine + Lilac</h3>
+                        <p>Bold and creative.</p>
+                    </div>
+                    <div class="swatches">
+                        <div class="swatch" style="background:#BE6259;color:#fff;">#BE6259</div>
+                        <div class="swatch" style="background:#FAFAFA;color:#333;">#FAFAFA</div>
+                        <div class="swatch" style="background:#522A44;color:#fff;">#522A44</div>
+                        <div class="swatch" style="background:#C8B8D4;color:#332233;">#C8B8D4</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="development-section">
+            <h2>Developing: Forest</h2>
+            <p>Exploring green pairings that feel natural, stable, and grounded.</p>
+            <div class="variation-grid">
+                <div class="variation-card">
+                    <div class="palette-header">
+                        <h3>A. Original Forest</h3>
+                        <p>Balanced and calm.</p>
+                    </div>
+                    <div class="swatches">
+                        <div class="swatch" style="background:#BE6259;color:#fff;">#BE6259</div>
+                        <div class="swatch" style="background:#FAFAF7;color:#333;">#FAFAF7</div>
+                        <div class="swatch" style="background:#2A3B2D;color:#fff;">#2A3B2D</div>
+                        <div class="swatch" style="background:#8DA399;color:#fff;">#8DA399</div>
+                    </div>
+                </div>
+                <div class="variation-card">
+                    <div class="palette-header">
+                        <h3>B. Deep Pine + Sage</h3>
+                        <p>Earthy and mature.</p>
+                    </div>
+                    <div class="swatches">
+                        <div class="swatch" style="background:#BE6259;color:#fff;">#BE6259</div>
+                        <div class="swatch" style="background:#F7F8F4;color:#333;">#F7F8F4</div>
+                        <div class="swatch" style="background:#1E3528;color:#fff;">#1E3528</div>
+                        <div class="swatch" style="background:#A3B18A;color:#1E3528;">#A3B18A</div>
+                    </div>
+                </div>
+                <div class="variation-card">
+                    <div class="palette-header">
+                        <h3>C. Moss + Mint</h3>
+                        <p>Fresh and approachable.</p>
+                    </div>
+                    <div class="swatches">
+                        <div class="swatch" style="background:#BE6259;color:#fff;">#BE6259</div>
+                        <div class="swatch" style="background:#FAFBF8;color:#333;">#FAFBF8</div>
+                        <div class="swatch" style="background:#3D4A2D;color:#fff;">#3D4A2D</div>
+                        <div class="swatch" style="background:#B7CECE;color:#3D4A2D;">#B7CECE</div>
+                    </div>
+                </div>
+                <div class="variation-card">
+                    <div class="palette-header">
+                        <h3>D. Dark Forest + Fern</h3>
+                        <p>Rich and lively.</p>
+                    </div>
+                    <div class="swatches">
+                        <div class="swatch" style="background:#BE6259;color:#fff;">#BE6259</div>
+                        <div class="swatch" style="background:#F8F9F6;color:#333;">#F8F9F6</div>
+                        <div class="swatch" style="background:#233329;color:#fff;">#233329</div>
+                        <div class="swatch" style="background:#A8C686;color:#233329;">#A8C686</div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </div>
 </body>
 </html>
