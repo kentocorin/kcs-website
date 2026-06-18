@@ -8,94 +8,123 @@
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
     <link rel="icon" type="image/png" href="assets/kcslogoonly.png">
 </head>
 <body>
-    <nav id="navbar">
-        <div class="container">
+    <nav id="navbar" class="navbar">
+        <div class="container navbar-inner">
             <a href="#" class="logo">
                 <img src="assets/kcslogofull.png" alt="Kento Corin Solutions" class="logo-img">
             </a>
-            <ul class="nav-links">
+            <ul class="nav-links" id="nav-links">
                 <li><a href="#services">Services</a></li>
                 <li><a href="#portfolio">Portfolio</a></li>
                 <li><a href="#pricing">Pricing</a></li>
-                <li><a href="#contact" class="btn-primary">Get Started</a></li>
+                <li><a href="#about" class="nav-link--cta">About</a></li>
+                <li><a href="#contact" class="btn-primary btn-small">Get Started</a></li>
             </ul>
-            <div class="menu-toggle" id="mobile-menu">
+            <button class="menu-toggle" id="mobile-menu" aria-label="Open menu" aria-expanded="false">
                 <span class="bar"></span>
                 <span class="bar"></span>
                 <span class="bar"></span>
-            </div>
+            </button>
         </div>
     </nav>
 
     <header class="hero">
-        <div class="container">
+        <div class="container hero-inner">
             <div class="hero-content">
-                <h1 class="fade-in">Elevating Small Businesses Through <strong>Exceptional Digital Craft</strong></h1>
-                <p class="fade-in delay-1">We build more than just websites. We create digital identities and custom tools that transform how you work and how the world sees you.</p>
-                <div class="hero-btns fade-in delay-2">
-                    <a href="#contact" class="btn-primary">Start Your Vision</a>
-                    <a href="#services" class="btn-secondary">Explore Services</a>
+                <p class="eyebrow">Small business digital partner</p>
+                <h1>Elevating your business through <strong>clear, practical digital craft</strong></h1>
+                <p class="hero-subtitle">We build websites, brand identities, and custom tools that are easy to use and easy to understand.</p>
+                <div class="hero-actions">
+                    <a href="#contact" class="btn-primary">Start Your Project</a>
+                    <a href="#about" class="btn-text">Watch the intro video</a>
                 </div>
             </div>
-            <div class="hero-visual fade-in delay-2">
-                <div class="feature-card">
-                    <img src="assets/hero.png" alt="Digital Craft Visual" class="hero-img">
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <img src="assets/hero.png" alt="Digital craft visual showing website and brand work" class="hero-img">
                 </div>
             </div>
         </div>
     </header>
 
-    <section id="services" class="services">
+    <section id="about" class="about surface-container">
         <div class="container">
-            <div class="section-header">
-                <h2>Our Expertise</h2>
-                <p>Tailored solutions for modern businesses.</p>
-            </div>
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="icon">🌐</div>
-                    <h3>Web Services</h3>
-                    <p>Getting your small business online with robust, responsive, and high-performance websites.</p>
+            <div class="about-grid">
+                <div class="about-content">
+                    <p class="eyebrow">A personal introduction</p>
+                    <h2>Hi, I'm Tony</h2>
+                    <p>I help small businesses get online with websites and tools that actually make day-to-day work easier. If you're not sure where to start, the video below explains what I can do in plain language.</p>
                 </div>
-                <div class="service-card">
-                    <div class="icon">🎨</div>
-                    <h3>Brand Identity</h3>
-                    <p>Iterative design process to craft a visual identity that resonates with your mission and audience.</p>
-                </div>
-                <div class="service-card">
-                    <div class="icon">🛠️</div>
-                    <h3>Custom Tools</h3>
-                    <p>Bespoke automation and internal tools designed to streamline your unique business workflows.</p>
+                <div class="video-placeholder" role="img" aria-label="Video introduction placeholder">
+                    <button class="video-play" aria-label="Play introduction video">
+                        <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+                    </button>
+                    <p class="video-caption">Watch: How Kento Corin Solutions can help your business</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="portfolio" class="portfolio">
+    <section id="services" class="services">
         <div class="container">
             <div class="section-header">
-                <h2>The Portfolio</h2>
-                <p>A glimpse into our recent collaborations.</p>
+                <p class="eyebrow">What we do</p>
+                <h2>Our Services</h2>
+                <p class="section-subtitle">Practical solutions designed around your business.</p>
+            </div>
+            <div class="services-grid">
+                <article class="service-card">
+                    <div class="service-icon">
+                        <span class="material-symbols-outlined" aria-hidden="true">public</span>
+                    </div>
+                    <h3>Web Services</h3>
+                    <p>Responsive, fast-loading websites that help customers find and trust your business.</p>
+                </article>
+                <article class="service-card">
+                    <div class="service-icon">
+                        <span class="material-symbols-outlined" aria-hidden="true">palette</span>
+                    </div>
+                    <h3>Brand Identity</h3>
+                    <p>Logos, colours, and visual language that communicate who you are at a glance.</p>
+                </article>
+                <article class="service-card">
+                    <div class="service-icon">
+                        <span class="material-symbols-outlined" aria-hidden="true">build</span>
+                    </div>
+                    <h3>Custom Tools</h3>
+                    <p>Bespoke forms, trackers, and automations that save you time every week.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="portfolio surface-container">
+        <div class="container">
+            <div class="section-header">
+                <p class="eyebrow">Recent work</p>
+                <h2>Portfolio</h2>
+                <p class="section-subtitle">A few projects we've delivered.</p>
             </div>
             <div class="portfolio-grid">
-                <div class="portfolio-item">
-                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop" alt="BeBrilliant Web Project">
+                <article class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop" alt="BeBrilliant website project">
                     <div class="portfolio-info">
                         <h3>BeBrilliant.au</h3>
                         <p>Web Experience & Branding</p>
                     </div>
-                </div>
-                <div class="portfolio-item">
-                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop" alt="TrackNBack Tool Project">
+                </article>
+                <article class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop" alt="TrackNBack logistics tool project">
                     <div class="portfolio-info">
                         <h3>TrackNBack.com.au</h3>
                         <p>Custom Tracking & Logistics Tool</p>
                     </div>
-                </div>
+                </article>
             </div>
         </div>
     </section>
@@ -103,68 +132,70 @@
     <section id="pricing" class="pricing">
         <div class="container">
             <div class="section-header">
-                <h2>Simple Pricing</h2>
-                <p>Transparent tiers for your growth.</p>
+                <p class="eyebrow">Pricing</p>
+                <h2>Simple, Transparent Tiers</h2>
+                <p class="section-subtitle">Choose the package that fits your stage of business.</p>
             </div>
             <div class="pricing-grid">
-                <div class="pricing-card">
+                <article class="pricing-card">
                     <h3>Essential</h3>
-                    <div class="price">$1,499<span>/project</span></div>
+                    <p class="price">$1,499<span>/project</span></p>
                     <ul>
-                        <li>Custom Landing Page</li>
-                        <li>Basic SEO Setup</li>
-                        <li>Mobile Responsive</li>
-                        <li>1 Month Support</li>
+                        <li><span class="material-symbols-outlined check" aria-hidden="true">check</span> Custom landing page</li>
+                        <li><span class="material-symbols-outlined check" aria-hidden="true">check</span> Basic SEO setup</li>
+                        <li><span class="material-symbols-outlined check" aria-hidden="true">check</span> Mobile responsive</li>
+                        <li><span class="material-symbols-outlined check" aria-hidden="true">check</span> 1 month support</li>
                     </ul>
                     <a href="#contact" class="btn-outline">Inquire</a>
-                </div>
-                <div class="pricing-card featured">
-                    <div class="badge">Most Popular</div>
+                </article>
+                <article class="pricing-card pricing-card--featured">
+                    <span class="badge">Most Popular</span>
                     <h3>Growth</h3>
-                    <div class="price">$3,499<span>/project</span></div>
+                    <p class="price">$3,499<span>/project</span></p>
                     <ul>
-                        <li>Full Brand Identity</li>
-                        <li>Multi-page Website</li>
-                        <li>Advanced Performance</li>
-                        <li>Content Management</li>
+                        <li><span class="material-symbols-outlined check" aria-hidden="true">check</span> Full brand identity</li>
+                        <li><span class="material-symbols-outlined check" aria-hidden="true">check</span> Multi-page website</li>
+                        <li><span class="material-symbols-outlined check" aria-hidden="true">check</span> Advanced performance</li>
+                        <li><span class="material-symbols-outlined check" aria-hidden="true">check</span> Content management</li>
                     </ul>
-                    <a href="#contact" class="btn-accent">Start Now</a>
-                </div>
-                <div class="pricing-card">
+                    <a href="#contact" class="btn-primary">Start Now</a>
+                </article>
+                <article class="pricing-card">
                     <h3>Custom</h3>
-                    <div class="price">Tailored</div>
+                    <p class="price">Tailored</p>
                     <ul>
-                        <li>Custom Workflow Tools</li>
-                        <li>Platform Integrations</li>
-                        <li>Iterative Design Cycles</li>
-                        <li>Priority Project Support</li>
+                        <li><span class="material-symbols-outlined check" aria-hidden="true">check</span> Custom workflow tools</li>
+                        <li><span class="material-symbols-outlined check" aria-hidden="true">check</span> Platform integrations</li>
+                        <li><span class="material-symbols-outlined check" aria-hidden="true">check</span> Iterative design cycles</li>
+                        <li><span class="material-symbols-outlined check" aria-hidden="true">check</span> Priority support</li>
                     </ul>
                     <a href="#contact" class="btn-outline">Contact Us</a>
-                </div>
+                </article>
             </div>
         </div>
     </section>
 
-    <section id="contact" class="contact">
+    <section id="contact" class="contact surface-container">
         <div class="container">
             <div class="contact-wrapper">
                 <div class="contact-info">
-                    <h2>Ready to Build?</h2>
-                    <p>Have a vision project in mind or need a custom tool? Drop us a message and we'll get back to you within 24 hours.</p>
+                    <p class="eyebrow">Get in touch</p>
+                    <h2>Ready to talk?</h2>
+                    <p>Send a message and I'll get back to you within one business day.</p>
                     <div class="contact-details">
-                        <p><strong>Email:</strong> kento@kentocorinsolutions.com.au</p>
-                        <p><strong>Location:</strong> Brisbane, AU</p>
+                        <p><span class="material-symbols-outlined" aria-hidden="true">mail</span> kento@kentocorinsolutions.com.au</p>
+                        <p><span class="material-symbols-outlined" aria-hidden="true">location_on</span> Brisbane, AU</p>
                     </div>
                 </div>
                 <div class="contact-form-container">
-                    <form id="inquiry-form" class="inquiry-form">
+                    <form id="inquiry-form" class="inquiry-form" novalidate>
                         <div class="form-group">
                             <label for="name">Name</label>
-                            <input type="text" id="name" name="name" placeholder="John Doe" required>
+                            <input type="text" id="name" name="name" placeholder="Your full name" required>
                         </div>
                         <div class="form-group">
                             <label for="email">Email</label>
-                            <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                            <input type="email" id="email" name="email" placeholder="you@business.com.au" required>
                         </div>
                         <div class="form-group">
                             <label for="service">Service Interested In</label>
@@ -176,28 +207,25 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label for="message">Your Vision</label>
-                            <textarea id="message" name="message" rows="5" placeholder="Tell us about your business goals..." required></textarea>
+                            <label for="message">Your Message</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Tell me about your business and what you need..." required></textarea>
                         </div>
                         <button type="submit" class="btn-primary full-width">Send Inquiry</button>
                     </form>
-                    <div id="form-response" class="form-response hidden">
-                        <p>Thank you! Your inquiry has been sent. We'll be in touch soon.</p>
+                    <div id="form-response" class="form-response hidden" role="status" aria-live="polite">
+                        <p>Thank you. Your inquiry has been sent and I'll be in touch soon.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <p>&copy; 2026 Kento Corin Solutions. All rights reserved.</p>
-                <div class="socials">
-                    <a href="#">LinkedIn</a>
-                    <a href="#">Twitter</a>
-                    <a href="#">GitHub</a>
-                </div>
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>&copy; 2026 Kento Corin Solutions. All rights reserved.</p>
+            <div class="socials">
+                <a href="#">LinkedIn</a>
+                <a href="#">GitHub</a>
             </div>
         </div>
     </footer>
