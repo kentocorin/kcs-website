@@ -475,10 +475,12 @@ section {
     border-radius: var(--radius-small);
     background-color: var(--md-sys-color-primary-container);
     color: var(--md-sys-color-on-primary-container);
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
     margin-bottom: var(--space-3);
+    font-size: 22px;
+    line-height: 1;
 }
 
 .service-card h3 {
@@ -923,10 +925,12 @@ section {
     border-radius: var(--radius-small);
     background-color: var(--md-sys-color-primary-container);
     color: var(--md-sys-color-on-primary-container);
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
     margin-bottom: var(--space-3);
+    font-size: 22px;
+    line-height: 1;
 }
 
 .component-case-study {
