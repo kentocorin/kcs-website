@@ -11,10 +11,10 @@
     --md-sys-color-surface: #fffbff;
     --md-sys-color-surface-container: #f5f5f5;
     --md-sys-color-surface-container-high: #ececec;
-    --md-sys-color-on-surface: #1c1b1f;
-    --md-sys-color-on-surface-variant: #49454f;
-    --md-sys-color-outline: #79747e;
-    --md-sys-color-outline-variant: #cab6be;
+    --md-sys-color-on-surface: #0d0d0d;
+    --md-sys-color-on-surface-variant: #2c2c2c;
+    --md-sys-color-outline: #5a5a5a;
+    --md-sys-color-outline-variant: #b8a8ae;
 
     /* Compact spacing scale */
     --space-1: 4px;
