@@ -174,82 +174,202 @@
             <div class="section-header">
                 <p class="eyebrow">In practice</p>
                 <h2>Where the identity shows up</h2>
-                <p class="section-subtitle">A brand identity only works if you can use it everywhere. Below are case studies for each touchpoint.</p>
+                <p class="section-subtitle">A brand identity only works if you can use it everywhere. Cycle through the case studies below.</p>
             </div>
 
-            <!-- Case Study: Email Signature -->
-            <div class="component-case-study">
-                <div class="case-study-header">
-                    <span class="material-symbols-outlined application-icon" aria-hidden="true">mail</span>
-                    <div>
-                        <h3>Case Study: Email Signature</h3>
-                        <p>Every email is a chance to reinforce the brand.</p>
+            <div class="case-study-carousel" id="case-study-carousel" aria-roledescription="carousel">
+                <div class="carousel-track">
+
+                    <!-- Slide 1: Email Signature -->
+                    <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 2">
+                        <div class="component-case-study">
+                            <div class="case-study-header">
+                                <span class="material-symbols-outlined application-icon" aria-hidden="true">mail</span>
+                                <div>
+                                    <h3>Case Study: Email Signature</h3>
+                                    <p>Every email is a chance to reinforce the brand.</p>
+                                </div>
+                            </div>
+
+                            <div class="case-study-layout">
+                                <div class="signature-preview-frame">
+                                    <div class="signature-preview-header">
+                                        <span>From: kento@kentocorinsolutions.com.au</span>
+                                        <span>Subject: Re: Website project</span>
+                                    </div>
+                                    <div class="signature-preview-body">
+                                        <p>Hi Sarah,</p>
+                                        <p>Thanks for sending those details through. I've attached the proposal and we can jump on a call whenever suits.</p>
+                                        <p>Cheers,</p>
+                                        <p>Kento</p>
+                                    </div>
+                                    <div class="email-signature" role="img" aria-label="Example email signature">
+                                        <table cellpadding="0" cellspacing="0" border="0" style="font-family: Inter, Arial, sans-serif; font-size: 14px; line-height: 1.5; color: #2E1A2E;">
+                                            <tr>
+                                                <td style="padding-right: 16px; vertical-align: top;">
+                                                    <img src="assets/kcslogoonly_highres.png" alt="" width="48" height="48" style="display: block;">
+                                                </td>
+                                                <td style="border-left: 2px solid #BE6259; padding-left: 16px; vertical-align: top;">
+                                                    <p style="margin: 0; font-weight: 700; font-size: 15px; color: #2E1A2E;">Kento Corin</p>
+                                                    <p style="margin: 0; color: #4A3A4A;">Founder, Kento Corin Solutions</p>
+                                                    <p style="margin: 8px 0 0 0;">
+                                                        <a href="mailto:kento@kentocorinsolutions.com.au" style="color: #BE6259; text-decoration: none;">kento@kentocorinsolutions.com.au</a>
+                                                    </p>
+                                                    <p style="margin: 0;">
+                                                        <a href="https://kentocorinsolutions.com.au" style="color: #2E1A2E; text-decoration: none;">kentocorinsolutions.com.au</a>
+                                                    </p>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <div class="signature-annotations">
+                                    <div class="annotation">
+                                        <span class="annotation-dot" style="background-color: #BE6259;"></span>
+                                        <div>
+                                            <h4>Icon mark</h4>
+                                            <p>The logo icon is used instead of the full lockup so the signature stays compact and readable on mobile.</p>
+                                        </div>
+                                    </div>
+                                    <div class="annotation">
+                                        <span class="annotation-dot" style="background-color: #BE6259;"></span>
+                                        <div>
+                                            <h4>Primary red divider</h4>
+                                            <p>A thin vertical line in the brand's primary colour creates visual separation without adding clutter.</p>
+                                        </div>
+                                    </div>
+                                    <div class="annotation">
+                                        <span class="annotation-dot" style="background-color: #9B8AA5;"></span>
+                                        <div>
+                                            <h4>Inter typeface</h4>
+                                            <p>Inter is chosen for email signatures because it renders reliably across Outlook, Gmail, and Apple Mail.</p>
+                                        </div>
+                                    </div>
+                                    <div class="annotation">
+                                        <span class="annotation-dot" style="background-color: #2E1A2E;"></span>
+                                        <div>
+                                            <h4>Deep plum links</h4>
+                                            <p>The email address link uses the primary red to draw attention; the website link uses deep plum for a quieter finish.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
+
+                    <!-- Slide 2: Proposal / Document Template -->
+                    <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 2">
+                        <div class="component-case-study">
+                            <div class="case-study-header">
+                                <span class="material-symbols-outlined application-icon" aria-hidden="true">description</span>
+                                <div>
+                                    <h3>Case Study: Proposal Template</h3>
+                                    <p>Documents should feel as polished as the website.</p>
+                                </div>
+                            </div>
+
+                            <div class="case-study-layout">
+                                <div class="proposal-preview-frame">
+                                    <div class="proposal-document">
+                                        <header class="proposal-header">
+                                            <img src="assets/full_logo_no_border.png" alt="Kento Corin Solutions" class="proposal-logo">
+                                            <div class="proposal-meta">
+                                                <p><strong>Proposal</strong></p>
+                                                <p>18 June 2026</p>
+                                            </div>
+                                        </header>
+
+                                        <h1 class="proposal-title">Website &amp; Brand Refresh</h1>
+                                        <p class="proposal-client"><strong>Prepared for:</strong> BeBrilliant Pty Ltd</p>
+
+                                        <div class="proposal-section">
+                                            <h2>Scope of work</h2>
+                                            <ul>
+                                                <li>Brand identity refinement</li>
+                                                <li>Responsive website design and build</li>
+                                                <li>Contact form and inquiry workflow</li>
+                                                <li>Launch support and handover</li>
+                                            </ul>
+                                        </div>
+
+                                        <div class="proposal-section">
+                                            <h2>Investment</h2>
+                                            <table class="proposal-table">
+                                                <tr>
+                                                    <td>Design &amp; build</td>
+                                                    <td class="proposal-amount">$3,499</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Domain &amp; hosting setup</td>
+                                                    <td class="proposal-amount">$250</td>
+                                                </tr>
+                                                <tr class="proposal-total">
+                                                    <td><strong>Total</strong></td>
+                                                    <td class="proposal-amount"><strong>$3,749</strong></td>
+                                                </tr>
+                                            </table>
+                                        </div>
+
+                                        <div class="proposal-section">
+                                            <h2>Terms</h2>
+                                            <p>50% deposit to commence, 50% on launch. Revisions included within scope.</p>
+                                        </div>
+
+                                        <div class="proposal-signature">
+                                            <p><strong>Accepted by:</strong> _________________________</p>
+                                            <p><strong>Date:</strong> _________________________</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="signature-annotations">
+                                    <div class="annotation">
+                                        <span class="annotation-dot" style="background-color: #2E1A2E;"></span>
+                                        <div>
+                                            <h4>Merriweather headings</h4>
+                                            <p>Serif headings give proposals a trustworthy, established feel — like a formal letter rather than a receipt.</p>
+                                        </div>
+                                    </div>
+                                    <div class="annotation">
+                                        <span class="annotation-dot" style="background-color: #BE6259;"></span>
+                                        <div>
+                                            <h4>Primary red accents</h4>
+                                            <p>The total price and section labels use the primary red to guide the reader's eye to what matters.</p>
+                                        </div>
+                                    </div>
+                                    <div class="annotation">
+                                        <span class="annotation-dot" style="background-color: #9B8AA5;"></span>
+                                        <div>
+                                            <h4>Generous white space</h4>
+                                            <p>Clear margins and spacing make the document easy to scan, especially for clients reviewing on a screen.</p>
+                                        </div>
+                                    </div>
+                                    <div class="annotation">
+                                        <span class="annotation-dot" style="background-color: #2E1A2E;"></span>
+                                        <div>
+                                            <h4>Full logo header</h4>
+                                            <p>The full lockup appears at the top of every proposal so the document is instantly recognisable as ours.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
 
-                <div class="case-study-layout">
-                    <div class="signature-preview-frame">
-                        <div class="signature-preview-header">
-                            <span>From: kento@kentocorinsolutions.com.au</span>
-                            <span>Subject: Re: Website project</span>
-                        </div>
-                        <div class="signature-preview-body">
-                            <p>Hi Sarah,</p>
-                            <p>Thanks for sending those details through. I've attached the proposal and we can jump on a call whenever suits.</p>
-                            <p>Cheers,</p>
-                            <p>Kento</p>
-                        </div>
-                        <div class="email-signature" role="img" aria-label="Example email signature">
-                            <table cellpadding="0" cellspacing="0" border="0" style="font-family: Inter, Arial, sans-serif; font-size: 14px; line-height: 1.5; color: #2E1A2E;">
-                                <tr>
-                                    <td style="padding-right: 16px; vertical-align: top;">
-                                        <img src="assets/kcslogoonly_highres.png" alt="" width="48" height="48" style="display: block;">
-                                    </td>
-                                    <td style="border-left: 2px solid #BE6259; padding-left: 16px; vertical-align: top;">
-                                        <p style="margin: 0; font-weight: 700; font-size: 15px; color: #2E1A2E;">Kento Corin</p>
-                                        <p style="margin: 0; color: #4A3A4A;">Founder, Kento Corin Solutions</p>
-                                        <p style="margin: 8px 0 0 0;">
-                                            <a href="mailto:kento@kentocorinsolutions.com.au" style="color: #BE6259; text-decoration: none;">kento@kentocorinsolutions.com.au</a>
-                                        </p>
-                                        <p style="margin: 0;">
-                                            <a href="https://kentocorinsolutions.com.au" style="color: #2E1A2E; text-decoration: none;">kentocorinsolutions.com.au</a>
-                                        </p>
-                                    </td>
-                                </tr>
-                            </table>
-                        </div>
+                <div class="carousel-controls">
+                    <button class="carousel-btn carousel-btn--prev" id="carousel-prev" aria-label="Previous case study">
+                        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+                    </button>
+                    <div class="carousel-dots" id="carousel-dots">
+                        <button class="carousel-dot is-active" aria-label="Go to slide 1" aria-current="true"></button>
+                        <button class="carousel-dot" aria-label="Go to slide 2"></button>
                     </div>
-
-                    <div class="signature-annotations">
-                        <div class="annotation">
-                            <span class="annotation-dot" style="background-color: #BE6259;"></span>
-                            <div>
-                                <h4>Icon mark</h4>
-                                <p>The logo icon is used instead of the full lockup so the signature stays compact and readable on mobile.</p>
-                            </div>
-                        </div>
-                        <div class="annotation">
-                            <span class="annotation-dot" style="background-color: #BE6259;"></span>
-                            <div>
-                                <h4>Primary red divider</h4>
-                                <p>A thin vertical line in the brand's primary colour creates visual separation without adding clutter.</p>
-                            </div>
-                        </div>
-                        <div class="annotation">
-                            <span class="annotation-dot" style="background-color: #9B8AA5;"></span>
-                            <div>
-                                <h4>Inter typeface</h4>
-                                <p>Inter is chosen for email signatures because it renders reliably across Outlook, Gmail, and Apple Mail.</p>
-                            </div>
-                        </div>
-                        <div class="annotation">
-                            <span class="annotation-dot" style="background-color: #2E1A2E;"></span>
-                            <div>
-                                <h4>Deep plum links</h4>
-                                <p>The email address link uses the primary red to draw attention; the website link uses deep plum for a quieter finish.</p>
-                            </div>
-                        </div>
-                    </div>
+                    <button class="carousel-btn carousel-btn--next" id="carousel-next" aria-label="Next case study">
+                        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                    </button>
                 </div>
             </div>
 
@@ -259,11 +379,6 @@
                     <span class="material-symbols-outlined application-icon" aria-hidden="true">language</span>
                     <h3>Website</h3>
                     <p>The colours, type, icons, and voice come together on the homepage you just came from.</p>
-                </div>
-                <div class="application-card">
-                    <span class="material-symbols-outlined application-icon" aria-hidden="true">description</span>
-                    <h3>Proposals</h3>
-                    <p>Clean layouts with Merriweather headings and the red as the accent colour.</p>
                 </div>
                 <div class="application-card">
                     <span class="material-symbols-outlined application-icon" aria-hidden="true">contacts</span>
@@ -292,6 +407,46 @@
         </div>
     </footer>
 
+    <script>
+        (function () {
+            const carousel = document.getElementById('case-study-carousel');
+            if (!carousel) return;
+
+            const track = carousel.querySelector('.carousel-track');
+            const slides = carousel.querySelectorAll('.carousel-slide');
+            const prevBtn = document.getElementById('carousel-prev');
+            const nextBtn = document.getElementById('carousel-next');
+            const dots = carousel.querySelectorAll('.carousel-dot');
+
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+
+            function goToSlide(index) {
+                if (index < 0) index = totalSlides - 1;
+                if (index >= totalSlides) index = 0;
+
+                currentSlide = index;
+                track.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle('is-active', i === currentSlide);
+                    dot.setAttribute('aria-current', i === currentSlide ? 'true' : 'false');
+                });
+            }
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+            }
+
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+            }
+
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => goToSlide(index));
+            });
+        })();
+    </script>
     <script src="network-bg.js"></script>
     <script src="hero-network.js"></script>
     <script src="script.js"></script>
