@@ -541,8 +541,8 @@ section {
     position: absolute;
     top: 16px;
     left: 50%;
-    width: calc(100% - 48px);
-    max-width: 280px;
+    width: calc(100% - 24px);
+    max-width: 364px;
     height: auto;
     min-height: 100%;
     transform-origin: center top;
