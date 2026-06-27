@@ -1,0 +1,615 @@
+/* Registered custom property so the splash mask can animate smoothly. */
+@property --ripple-r {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 0%;
+}
+
+:root {
+    /* Layout */
+    --navbar-height: 76px;
+
+    /* Palette */
+    --md-sys-color-primary: #B54D42;
+    --md-sys-color-primary-rgb: 181, 77, 66;
+    --md-sys-color-on-primary: #ffffff;
+    --md-sys-color-surface: #FDFBFC;
+    --md-sys-color-on-surface: #1F101F;
+    --md-sys-color-on-surface-variant: #4A3A4A;
+    --md-sys-color-surface-container: #F5F0F2;
+    --md-sys-color-surface-container-high: #EDE6EA;
+    --md-sys-color-primary-container: #F5DCD8;
+    --md-sys-color-outline: #7A6A7A;
+    --md-sys-color-outline-variant: #D9CFD9;
+    --md-sys-color-tertiary: #C8923F;
+
+    /* Spacing */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 64px;
+    --space-14: 96px;
+    --space-16: 128px;
+
+    /* Radius */
+    --radius-full: 9999px;
+    --radius-large: 20px;
+
+    /* Effects */
+    --shadow-2: 0 4px 6px -1px rgba(31, 16, 31, 0.08), 0 2px 4px -2px rgba(31, 16, 31, 0.06);
+    --shadow-3: 0 10px 15px -3px rgba(31, 16, 31, 0.10), 0 4px 6px -4px rgba(31, 16, 31, 0.08);
+    --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    --container-max: 1160px;
+
+    /* Splash timing */
+    --throw-duration: 2400ms;
+    --ripple-duration: 1200ms;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--navbar-height) + var(--space-4));
+    font-size: 18px;
+}
+
+body {
+    font-family: 'Source Sans 3', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 var(--space-6);
+}
+
+/* --------------------------------------------------------------------------
+   Splash intro
+   -------------------------------------------------------------------------- */
+
+.splash {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    pointer-events: none;
+
+    /* White base with a theme-coloured ring that rides the mask boundary. */
+    --ripple-x: 50%;
+    --ripple-y: 50%;
+    --ripple-r: 0%;
+    background-color: #ffffff;
+
+    /* Mask reveal: inside the wave front the splash is fully transparent
+       (page visible); outside it stays opaque white. */
+    -webkit-mask-image: radial-gradient(
+        circle at var(--ripple-x) var(--ripple-y),
+        transparent 0%,
+        transparent calc(var(--ripple-r) * 0.98),
+        black var(--ripple-r),
+        black 100%
+    );
+    mask-image: radial-gradient(
+        circle at var(--ripple-x) var(--ripple-y),
+        transparent 0%,
+        transparent calc(var(--ripple-r) * 0.98),
+        black var(--ripple-r),
+        black 100%
+    );
+    transition: --ripple-r 2.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.splash.is-revealing {
+    --ripple-r: 150%;
+}
+
+/* Fallback for browsers that don't support @property / mask-image:
+   a simple opacity fade still hides the splash. */
+.splash.is-done {
+    opacity: 0;
+    transition: opacity 700ms ease;
+}
+
+.splash__motif-wrap {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+/* --------------------------------------------------------------------------
+   KCS Motif — reusable animated logo object
+   --------------------------------------------------------------------------
+   The motif is a square object that can be positioned relative to the
+   viewport, a card, or scroll containers. The __pad ensures the logo scales
+   from its visual centre regardless of the source image's aspect ratio.
+   -------------------------------------------------------------------------- */
+
+.kcs-motif {
+    position: relative;
+    width: var(--motif-size, 96px);
+    height: var(--motif-size, 96px);
+    display: grid;
+    place-items: center;
+    transform-origin: center center;
+}
+
+.kcs-motif__pad {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    z-index: 2;
+}
+
+.kcs-motif__mark {
+    width: var(--mark-size, 72px);
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 4px 12px rgba(31, 16, 31, 0.12));
+}
+
+/* Pulsing theme-colour waves emanating from the motif */
+.kcs-motif__wave {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(var(--md-sys-color-primary-rgb), 0.24) 0%,
+        rgba(var(--md-sys-color-primary-rgb), 0.10) 50%,
+        transparent 70%
+    );
+    opacity: 0;
+    transform: scale(0.5);
+    pointer-events: none;
+    animation: motif-wave 4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.kcs-motif__wave:nth-child(2) { animation-delay: 0.3s; }
+.kcs-motif__wave:nth-child(3) { animation-delay: 0.6s; }
+
+/* 4-second cycle: 2 seconds of expansion/fade, 2 seconds idle.
+   Three waves are staggered within the active window so the pulse feels
+   like a short burst rather than a steady metronome. */
+@keyframes motif-wave {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    8% {
+        opacity: 0.7;
+    }
+    50% {
+        transform: scale(4.5);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(4.5);
+        opacity: 0;
+    }
+}
+
+/* Splash variant: starts centred and small */
+.kcs-motif--splash {
+    --motif-size: 320px;
+    --mark-size: 238px;
+    transform: scale(0.35);
+    will-change: transform;
+}
+
+.kcs-motif--splash .kcs-motif__pad {
+    background-color: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.07),
+                0 3px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* Persistent variant: the motif that remains after the throw */
+.kcs-motif--persistent {
+    --motif-size: 120px;
+    --mark-size: 90px;
+    opacity: 0;
+    transform: scale(1);
+    transition: opacity 400ms ease, transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kcs-motif--persistent.is-visible {
+    opacity: 1;
+}
+
+.kcs-motif--persistent.is-parked {
+    opacity: 0;
+    transform: scale(0.7);
+}
+
+.kcs-motif--persistent.is-gone {
+    opacity: 0;
+    transition: none;
+}
+
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+
+.page {
+    position: relative;
+    z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Navbar
+   -------------------------------------------------------------------------- */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2001;
+    background-color: rgba(253, 251, 252, 0.94);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-12px);
+    transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navbar.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.navbar-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: var(--navbar-height);
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 var(--space-6);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 var(--space-4);
+    color: var(--md-sys-color-on-surface-variant);
+    font-weight: 500;
+    font-size: 0.9375rem;
+    border-radius: var(--radius-full);
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--md-sys-color-on-surface);
+    background-color: var(--md-sys-color-surface-container-high);
+}
+
+.nav-links .btn-primary {
+    color: var(--md-sys-color-on-primary);
+}
+
+.btn-small {
+    min-height: 40px;
+    padding: 0 var(--space-5);
+}
+
+/* Header motif: a small living companion that appears on scroll */
+.kcs-motif--header {
+    --motif-size: 48px;
+    --mark-size: 36px;
+    opacity: 0;
+    transform: scale(1);
+    cursor: pointer;
+}
+
+.kcs-motif--header.is-visible {
+    opacity: 1;
+}
+
+/* Flying motif: a fixed-position scout that moves from the hero to the header. */
+.kcs-motif--flying {
+    --motif-size: 120px;
+    --mark-size: 90px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 3000;
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.kcs-motif--flying.is-active {
+    opacity: 1;
+}
+
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: calc(var(--navbar-height) + 48px) 0 80px;
+    background-color: var(--md-sys-color-surface);
+    overflow: hidden;
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: var(--space-14);
+}
+
+.hero.is-intro .hero-content {
+    opacity: 0;
+    transform: translateY(24px);
+}
+
+.hero-content {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-content h1 {
+    font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    margin-bottom: var(--space-5);
+    max-width: 14ch;
+}
+
+.hero-content p {
+    font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+    color: var(--md-sys-color-on-surface-variant);
+    max-width: 55ch;
+    margin-bottom: var(--space-3);
+}
+
+.hero-content strong {
+    color: var(--md-sys-color-on-surface);
+    font-weight: 700;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    font-family: inherit;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.25rem;
+    text-decoration: none;
+    border: none;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: var(--transition);
+    min-height: 48px;
+    padding: 0 var(--space-6);
+    background: linear-gradient(135deg, var(--md-sys-color-primary) 0%, #9C3F36 100%);
+    color: var(--md-sys-color-on-primary);
+    box-shadow: var(--shadow-2);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-3);
+}
+
+.hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 320px;
+}
+
+/* --------------------------------------------------------------------------
+   Services section (placeholder for scroll testing)
+   -------------------------------------------------------------------------- */
+
+.surface-container {
+    background-color: var(--md-sys-color-surface-container);
+}
+
+.services {
+    padding: var(--space-16) 0;
+}
+
+.section-header {
+    margin-bottom: var(--space-12);
+    max-width: 720px;
+}
+
+.eyebrow {
+    font-family: 'Source Sans 3', system-ui, sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--md-sys-color-primary);
+    margin-bottom: var(--space-3);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--md-sys-color-tertiary);
+}
+
+.section-header h2 {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: clamp(1.875rem, 3vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    margin-bottom: var(--space-3);
+}
+
+.section-subtitle {
+    font-size: 1.125rem;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.section-divider {
+    width: 64px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--md-sys-color-primary), var(--md-sys-color-tertiary));
+    border-radius: var(--radius-full);
+    margin-top: var(--space-5);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+}
+
+.service-card {
+    position: relative;
+    padding: var(--space-6);
+    background-color: var(--md-sys-color-surface);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--radius-large);
+    transition: var(--transition);
+    box-shadow: var(--shadow-1);
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--md-sys-color-outline);
+}
+
+.service-card:nth-child(1) { border-top: 4px solid #5B8DB8; }
+.service-card:nth-child(2) { border-top: 4px solid var(--md-sys-color-primary); }
+.service-card:nth-child(3) { border-top: 4px solid #6B9E88; }
+
+.service-icon {
+    position: relative;
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-medium);
+    margin-bottom: var(--space-4);
+}
+
+.service-card:nth-child(1) .service-icon { background-color: #E8F0F7; color: #2E4A62; }
+.service-card:nth-child(2) .service-icon { background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+.service-card:nth-child(3) .service-icon { background-color: #E3F0EA; color: #234D3D; }
+
+.service-icon .material-symbols-outlined {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 26px;
+    line-height: 1;
+}
+
+.service-card h3 {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    font-weight: 600;
+    margin-bottom: var(--space-3);
+}
+
+.service-card p {
+    font-size: 1rem;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+    .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: var(--space-12);
+    }
+
+    .hero-content h1,
+    .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .kcs-motif--splash {
+        --motif-size: 240px;
+        --mark-size: 194px;
+    }
+
+    .kcs-motif--persistent {
+        --motif-size: 96px;
+        --mark-size: 72px;
+    }
+
+    .kcs-motif--header {
+        --motif-size: 42px;
+        --mark-size: 32px;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+}
